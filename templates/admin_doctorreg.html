@@ -1,0 +1,122 @@
+{% extends 'adminpage.html' %}
+{% block content %}
+<div style="background-image:url('https://t4.ftcdn.net/jpg/08/48/68/51/360_F_848685118_p6wvxhWl8ifQNWFVrOE7nkClJ66qV0cR.jpg'); background-size:cover; background-position:center; min-height:100vh; padding: 40px 0;">
+  <div style="max-width:600px; margin:auto; background:rgba(255,255,255,0.9); padding:20px; border-radius:8px;">
+    <h3 style="text-align:center; margin-bottom:20px;">Doctor Registration Form</h3>
+
+    {% if messages %}
+      <div class="messages" style="margin-bottom:15px;">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" action="{% url 'admin_add_doctor' %}" id="simpleForm">
+      {% csrf_token %}
+      <div style="display:flex; flex-direction:column; gap:15px;">
+        <input type="text" placeholder="First Name" name="fname" required style="padding:10px; border:1px solid #ccc; border-radius:4px;">
+        <input type="text" placeholder="Last Name" name="lname" required style="padding:10px; border:1px solid #ccc; border-radius:4px;">
+        
+        <div style="position:relative;">
+          <input type="text" placeholder="Username" id="username" name="username" required  style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+          <small id="usernameError" class="text-danger" style="position:absolute; bottom:-18px; left:0;"></small>
+        </div>
+
+        <div style="position:relative;">
+          <input type="email" placeholder="Enter email address" name="email" id="email" required  style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+          <small id="emailError" class="text-danger" style="position:absolute; bottom:-18px; left:0;"></small>
+        </div>
+
+        <div style="position:relative;">
+          <input type="text" placeholder="Phone Number" id="mobile" name="mobile" maxlength="10" required style="width: 100%;padding:10px; border:1px solid #ccc; border-radius:4px;">
+          <small id="mobileError" class="text-danger" style="position:absolute; bottom:-18px; left:0;"></small>
+        </div>
+
+        <textarea name="address" rows="2" required placeholder="Address" style="padding:10px; border:1px solid #ccc; border-radius:4px;"></textarea>
+
+        <select id="gender" name="gender" required style="padding:10px; border:1px solid #ccc; border-radius:4px;">
+          <option value="" disabled selected>Select gender</option>
+          <option value="M">Male</option><option value="F">Female</option><option value="O">Other</option>
+        </select>
+
+        <input type="number" id="age" name="age" required placeholder="Age" style="padding:10px; border:1px solid #ccc; border-radius:4px;">
+
+        <input type="date" id="dob" name="dob" required style="padding:10px; border:1px solid #ccc; border-radius:4px;">
+
+        <input type="text" name="qualification" required placeholder="Qualification" style="padding:10px; border:1px solid #ccc; border-radius:4px;">
+        <!-- <label for="department">Department:</label> -->
+        <select id="department" name="sel" required style="padding:10px; border:1px solid #ccc; border-radius:4px;">
+          <option value="" selected disabled>Select Department</option>
+          {% for d in department %}
+            <option value="{{ d.id }}">{{ d.department }}</option>
+          {% endfor %}
+        </select>
+
+        <input type="number" id="experience" name="experience" min="0" max="60" required placeholder="Years of Experience" style="padding:10px; border:1px solid #ccc; border-radius:4px;">
+
+        <input type="text" id="license" name="license" maxlength="50" required placeholder="Medical License Number" style="padding:10px; border:1px solid #ccc; border-radius:4px;">
+
+        <input type="file" id="file" name="file" accept="image/*" required style="padding:5px; border:1px solid #ccc; border-radius:4px;">
+
+        <input type="hidden" name="text" value="2">
+
+        <button type="submit" class="btn btn-primary" style="padding:12px; border:none; background-color:#007bff; color:#fff; border-radius:4px; font-size:16px;">
+          Register
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+    <script>
+        username=document.getElementById('username');
+        email=document.getElementById('email');
+        mobileInput=document.getElementById('mobile');
+
+        mobileInput.addEventListener("input",validateMobileNumber);
+        email.addEventListener("input",validateEmail);
+        username.addEventListener("input",validateUsername);
+
+        function validateMobileNumber(){
+            mobilePattern=/^[6-9]\d{9}$/;
+
+            if(!mobilePattern.test(mobileInput.value)){
+                mobileError.textContent="Mobile number must be 10 digits and start with 6-9";
+                return;
+            }
+            else{
+                mobileError.textContent="";
+            }
+        }
+        
+         function validateUsername(){
+            usernameError=document.getElementById('usernameError');
+            if(username.value.length < 3){
+                usernameError.textContent="User name must be atleast 3 characters";
+            }
+            else{
+                usernameError.textContent="";
+            }
+        }
+
+        function validateEmail(){
+            emailError=document.getElementById('emailError');
+            emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if(!emailPattern.test(email.value)){
+                emailError.textContent="Please enter a valid email address";
+            }
+            else{
+                emailError.textContent="";
+            }
+        }
+
+        document.getElementById("simpleForm").addEventListener("submit",function (event) {
+            if(username.value.length < 3 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value) || mobileInput.value.length !==10 || !/^[6-9]\d{9}$/.test(mobileInput.value)){
+                event.preventDefault();   //stop from submission
+                alert("Please fix the errors before submitting the form");
+            } 
+        });
+
+    </script>
+{% endblock %}

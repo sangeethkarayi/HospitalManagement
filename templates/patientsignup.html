@@ -1,0 +1,284 @@
+{% extends 'home.html' %}
+{% load static %}
+{% block content %}
+<style>
+  /* ===== Background Styling (same as login & doctor) ===== */
+  body {
+    background: url("{% static 'images/hospitalbg.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(6px);
+    background-color: rgba(255, 255, 255, 0.3);
+    z-index: -1;
+  }
+
+  /* ===== Frosted Glass Form Container ===== */
+  .form-container {
+    max-width: 700px;
+    margin: 80px auto;
+    padding: 45px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .form-container h3 {
+    text-align: center;
+    color: #333;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+
+  /* ===== Form Layout ===== */
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .col-md-6 {
+    flex: 1 1 calc(50% - 16px);
+    min-width: calc(50% - 16px);
+  }
+
+  /* ===== Label ===== */
+  label {
+    display: block;
+    margin-bottom: 4px;
+    color: #333333;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  /* ===== Input, Select, Textarea ===== */
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  input[type="date"],
+  textarea,
+  select,
+  input[type="file"] {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: #5b9bd5;
+    outline: none;
+  }
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+  }
+
+  /* ===== Button ===== */
+  button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    background-color: #5b9bd5;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  button[type="submit"]:hover {
+    background-color: #4a8ac4;
+  }
+
+  /* ===== Messages ===== */
+  .message-box {
+    background-color: rgba(173, 216, 230, 0.6);
+    padding: 1rem;
+    border: 1px solid #5b9bd5;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+  }
+
+  .text-danger {
+    color: #c0392b;
+    font-size: 13px;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 600px) {
+    .col-md-6 {
+      flex: 1 1 100%;
+      min-width: 100%;
+    }
+    .form-container {
+      padding: 30px;
+      margin: 40px 16px;
+    }
+  }
+</style>
+
+
+<div class="form-container">
+  <h3 style="text-align: center;">Patient Registration</h3>
+  {% if messages %}
+    <div class="message-box">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <form enctype="multipart/form-data" method="post" action="{% url 'patientregister' %}" id="simpleForm">
+    {% csrf_token %}
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="fname">First Name</label>
+        <input type="text" id="fname" name="fname" required>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="lname">Last Name</label>
+        <input type="text" id="lname" name="lname" required>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+        <small id="usernameError" class="text-danger"></small>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" required>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" name="dob" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="gender">Gender</label>
+        <select name="gender" required>
+          <option value="" disabled selected>Select</option>
+          <option value="M">Male</option>
+          <option value="F">Female</option>
+          <option value="O">Other</option>
+        </select>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="mobile">Phone Number</label>
+        <input type="text" id="mobile" name="mobile" maxlength="10" required>
+        <small id="mobileError" class="text-danger"></small>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required>
+      <small id="emailError" class="text-danger"></small>
+    </div>
+    <div class="mb-3">
+      <label for="address">Address</label>
+      <textarea name="address" rows="2" required></textarea>
+    </div>
+    <div class="mb-3">
+      <label for="adhar">Aadhar No.</label>
+      <textarea name="adhar" rows="2" required></textarea>
+    </div>
+    <div class="mb-3">
+      <label for="bloodgroup">Blood Group</label>
+      <select name="bloodgroup" required>
+        <option value="" disabled selected>Select Blood Group</option>
+        <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+        <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label for="medical">Any Past Medical History?</label>
+      <input type="text" name="medical" required>
+    </div>
+    <div class="mb-3">
+      <label for="allergy">Any Allergy Issues?</label>
+      <input type="text" name="allergy">
+    </div>
+    <div class="mb-3">
+      <label for="file">Upload Photo</label>
+      <input type="file" id="file" name="file" accept="image/*" required>
+    </div>
+    <input type="hidden" name="text" value="3">
+    <button type="submit">Register</button>
+  </form>
+</div>
+
+    <script>
+        username=document.getElementById('username');
+        email=document.getElementById('email');
+        mobileInput=document.getElementById('mobile');
+
+        mobileInput.addEventListener("input",validateMobileNumber);
+        email.addEventListener("input",validateEmail);
+        username.addEventListener("input",validateUsername);
+
+        function validateMobileNumber(){
+            mobilePattern=/^[6-9]\d{9}$/;
+
+            if(!mobilePattern.test(mobileInput.value)){
+                mobileError.textContent="Mobile number must be 10 digits and start with 6-9";
+            }
+            else{
+                mobileError.textContent="";
+            }
+        }
+        
+         function validateUsername(){
+            usernameError=document.getElementById('usernameError');
+            if(username.value.length < 3){
+                usernameError.textContent="User name must be atleast 3 characters";
+            }
+            else{
+                usernameError.textContent="";
+            }
+        }
+
+        function validateEmail(){
+            emailError=document.getElementById('emailError');
+            emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if(!emailPattern.test(email.value)){
+                emailError.textContent="Please enter a valid email address";
+            }
+            else{
+                emailError.textContent="";
+            }
+        }
+        document.getElementById("simpleForm").addEventListener("submit",function (event) {
+            if(username.value.length < 3 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value) || mobileInput.value.length !==10 || !/^[6-9]\d{9}$/.test(mobileInput.value)){
+                event.preventDefault();   //stop from submission
+                alert("Please fix the errors before submitting the form");
+            } 
+        });
+    </script>
+{% endblock %}

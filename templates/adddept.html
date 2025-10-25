@@ -1,0 +1,88 @@
+{% extends 'adminpage.html' %}
+{% block content %}
+  <div style="
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      font-family: Arial, sans-serif;
+  ">
+    <h2 style="text-align:center; margin-bottom:20px;">ADD DEPARTMENT</h2>
+
+    
+    {% if messages %}
+      <div class="messages" style="margin-bottom:15px;">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'add_dept' %}">
+      {% csrf_token %}
+      <div style="margin-bottom:15px;">
+        <label for="department" style="display:block; margin-bottom:5px; font-weight:bold;">
+          Department Name:
+        </label>
+        <input
+          type="text"
+          name="department"
+          required
+          style="
+            width:100%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:4px;
+            font-size:16px;
+          "
+        >
+      </div>
+
+      <div style="margin-bottom:15px;">
+        <label for="desc" style="display:block; margin-bottom:5px; font-weight:bold;">
+          Description:
+        </label>
+        <input
+          type="text"
+          name="desc"
+          required
+          style="
+            width:100%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:4px;
+            font-size:16px;
+          "
+        >
+      </div>
+
+      <button
+        type="submit"
+        style="
+          width:100%;
+          padding:12px;
+          background-color:#41a34c;
+          color:#fff;
+          font-size:18px;
+          border:none;
+          border-radius:4px;
+          cursor:pointer;
+        "
+      >
+        Add Department
+      </button>
+    </form>
+  </div>
+
+  <style>
+    /* Mobile responsiveness */
+    @media only screen and (max-width: 480px) {
+      div[style*="max-width: 600px"] {
+        padding: 15px;
+      }
+      input[type="text"], button {
+        font-size: 18px;
+      }
+    }
+  </style>
+{% endblock %}

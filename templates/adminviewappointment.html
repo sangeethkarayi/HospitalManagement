@@ -1,0 +1,75 @@
+{% extends "adminpage.html" %}
+{% block content %}
+
+
+  <h2 style="text-align: center;font-style: italic;">Appointments</h2>
+
+  {% if messages %}
+    <div class="messages">
+      {% for msg in messages %}
+        <div class="alert alert-{{ msg.tags }}">{{ msg }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+   <div class="table-responsive">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Patient ID</th>
+        <th>Token ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Mobile</th>
+        <th>Doctor</th>
+        <th>Department</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Details</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for appt in appointments %}
+        <tr>
+          <td>{{ appt.patient.patient_id }}</td>
+          <td>{{ appt.token_id}}</td>
+          <td>{{ appt.patient.user.get_full_name }}</td>
+          <td>{{ appt.patient.age }}</td>
+          <td>{{ appt.patient.mobile }}</td>
+          <td>{{ appt.doctor.user.get_full_name }}</td>
+          <td>{{ appt.department.department }}</td>
+          <td>{{ appt.date }}</td>
+          <td>{{ appt.time }}</td>
+          <td>
+            {% if appt.status == 'approved' %}
+              <span class="badge bg-success">Approved</span>
+            {% elif appt.status == 'disapproved' %}
+              <span class="badge bg-danger">Disapproved</span>
+            {% elif appt.status == 'pending' %}
+              <span class="badge bg-warning">Pending</span>
+            {% else %}
+              <span class="badge bg-primary">Marked by doctor</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{% url 'patient_details' appt.patient.id %}" class="btn btn-info btn-sm">
+              View
+            </a>
+          </td>
+          <td>
+            {% if appt.status == 'pending' %}
+              <div class="d-grid gap-2 d-md-flex">
+              <a href="{% url 'admin_approve_appointment' appt.id %}" class="btn btn-success btn-sm">Approve</a>  
+              <a href="{% url 'admin_disapprove_appointment' appt.id %}" class="btn btn-danger btn-sm">Disapprove</a>
+              </div>
+            {% else %}
+              <span class="text-muted">No actions</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+{% endblock %}

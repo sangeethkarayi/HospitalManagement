@@ -1,0 +1,75 @@
+{% extends 'doctorpage.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <h2>My Appointments</h2>
+    <h2><strong>Total appointments:</strong> {{ appointment_count }}</h2>
+    <h3><strong>Not yet marked:</strong> {{ not_marked_count }}</h3>
+  
+  {% if messages %}
+    <div class="messages">
+      {% for msg in messages %}
+        <div class="alert alert-{{ msg.tags }}">{{ msg }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if appointments %}
+   <div class="table-responsive mt-3">
+    <table class="table table-striped ">
+      <thead>
+        <tr>
+          <th>Patient ID</th>
+          <th>Token ID</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Mobile</th>
+          <th>Reason</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Details</th>
+          <th>Actions</th>
+          <th>Marking</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for appt in appointments %}
+          <tr>
+            <td>{{ appt.patient.patient_id }}</td>
+            <td>{{ appt.token_id }}</td>
+            <td>{{ appt.patient.user.get_full_name }}</td>
+            <td>{{ appt.patient.age }}</td>
+            <td>{{ appt.patient.mobile }}</td>
+            <td>{{ appt.reason }}</td>
+            <td>{{ appt.date }}</td>
+            <td>{{ appt.time }}</td>
+            <td>
+              <a href="{% url 'doct_view_patient_details' appt.patient.id %}" class="btn btn-info btn-sm">patient Details</a>
+              </td>
+              <td>
+              {% if appt.status == 'approved' %}
+                <a href="{% url 'mark_consulted' appt.id %}" class="btn btn-success btn-sm">Consulted</a> <br><br>
+                <a href="{% url 'mark_not_consulted' appt.id %}" class="btn btn-danger btn-sm">Not Consulted</a>
+                {% endif %}
+            </td>
+            <td>
+                <td>
+            {% if appt.status == 'consulted' %}
+              <span class="badge bg-success">Consulted</span>
+            {% elif appt.status == 'not_consulted' %}
+              <span class="badge bg-danger">Not Consulted</span>
+            {% else %}
+              <span class="badge bg-warning">Not Marked</span>
+            {% endif %}
+          </td>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info mt-4">You have no scheduled appointments.</div>
+  {% endif %}
+</div>
+{% endblock %}

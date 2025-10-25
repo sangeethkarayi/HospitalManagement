@@ -1,0 +1,133 @@
+{% extends 'home.html' %}
+{% block content %}
+<style>
+    
+ 
+       
+  .header-image {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    margin-bottom: 2rem;
+    border-radius: 8px;
+  }
+
+  .content {
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+
+  .card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 0 1rem 3rem;
+  }
+
+  .card {
+    width: 18rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+  }
+
+  .card-img-top {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    height: 220px;
+    object-fit: cover;
+  }
+
+  .card-body {
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .card-text {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #333;
+  }
+  .card {
+  width: 18rem;
+  overflow: hidden;             /* Prevents overflow from the image */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border-radius: 12px;
+  background: #fff;
+  transition: transform 0.3s ease;
+}
+
+.card-img-top {
+  display: block;
+  width: 100%;
+  height: 200px;               /* Fixed height for consistent sizing */
+  object-fit: cover;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  margin: 0;                   /* Removes any spacing quirks */
+  padding: 0;
+}
+
+  @media (max-width: 768px) {
+    .card-container {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+
+<!-- Header Image -->
+<img class="header-image" src="https://www.srmhospital.co.in/wp-content/themes/eightmedi-lite/images/srm/Home-Page-Banner1.png" alt="Schoolify Header">
+
+<!-- Main content -->
+<div class="content">
+    <h1>Welcome to SRM Hospital</h1>
+    <p style="font-size: 18px;font-style: italic;">"At SRM Hospital, we believe in more than just treating illness; we are dedicated to nurturing the whole person. Our compassionate team combines advanced medical expertise with heartfelt care, ensuring every patient feels valued and understood. Together, we embark on a journey toward healing, health, and hope."
+
+</p>
+<h2><u>Our Services </u></h2>
+</div>
+
+<!-- Cards -->
+<div class="card-container">
+    <div class="card">
+        <img class="card-img-top" src="https://www.bayfrontstpete.com/-/media/images/bayfront-health/services/emergency-service_trauma-care-768x520.jpg" alt="School Bag">
+        <div class="card-body">
+            <p class="card-text">Emergency & Trauma Care</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img class="card-img-top" src="https://hospicevalley.com/wp-content/uploads/2021/11/outpatient-vs-inpatient-hospice-care-what-is-the-difference.jpg" alt="Notebook">
+        <div class="card-body">
+            <p class="card-text">Inpatient & Outpatient Care</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img class="card-img-top" src="https://images.squarespace-cdn.com/content/v1/63ac6d7e0156e33627222a33/c55d2cbf-bc1d-48c2-a711-21a42f4a5e1f/Untitled+design+(7).jpg?format=2500w" alt="Water Bottle">
+        <div class="card-body">
+            <p class="card-text">Nutritional Counseling</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img class="card-img-top" src="https://www.visioncounselling.com.au/wp-content/uploads/2022/12/Mental-Health-for-Older-Adults-A-Basic-Guide-scaled.jpeg" alt="Lunch Box">
+        <div class="card-body">
+            <p class="card-text">Mental Health Services</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img class="card-img-top" src="https://kaminenihospitals.com/wp-content/uploads/2023/07/Diagnostic-03.jpg" alt="Color Pens">
+        <div class="card-body">
+            <p class="card-text">Diagnostic Services</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

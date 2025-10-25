@@ -1,0 +1,157 @@
+{% extends 'doctorpage.html' %}
+{% block content %}
+  <div class="reset-container">
+    <h2>Reset Password</h2>
+    <form method="post" action="{% url 'doct_reset' %}" class="reset-form">
+      {% csrf_token %}
+      
+      {% if messages %}
+        <div class="message-box">
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      
+      <div class="form-group">
+        <label for="current_password">Current Password:</label>
+        <input type="password" name="current_password" id="current_password" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="new_password">New Password:</label>
+        <input type="password" name="new_password" id="new_password" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="confirm_password">Confirm New Password:</label>
+        <input type="password" name="confirm_password" id="confirm_password" required>
+      </div>
+      
+      <button type="submit" class="btn btn-primary">Reset Password</button>
+    </form>
+  </div>
+
+  <style>
+    /* General Styles */
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f4f7fc;
+      margin: 0;
+      padding: 0;
+    }
+
+    .reset-container {
+      max-width: 400px;
+      margin: 20px auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #555;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+      background-color: #f9f9f9;
+    }
+
+    input[type="password"]:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #2669b0;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #0056b3;
+    }
+
+    /* Message Box Styles */
+    .message-box {
+    border: 1px solid #e75e38;
+    background: #fcf8e3;
+    color: #76af44;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+  }
+  .message-box p {
+    margin: 0;
+  }
+    .alert {
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .alert-success {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .alert-warning {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+
+    .alert-danger {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 600px) {
+      .reset-container {
+        padding: 15px;
+      }
+
+      h2 {
+        font-size: 1.5em;
+      }
+
+      input[type="password"] {
+        padding: 8px;
+        font-size: 13px;
+      }
+
+      button[type="submit"] {
+        padding: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+{% endblock %}

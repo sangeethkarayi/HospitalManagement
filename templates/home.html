@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRM Hospital</title>
+</head>
+<body style="margin:0;font-family:Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh;">
+
+  <nav style="background:#6991bb;color:#fff;display:flex;align-items:center;padding:0 1rem;position:relative;">
+    <!-- hidden toggle checkbox -->
+    <input type="checkbox" id="nav-toggle" style="display:none;" />
+    <div class="brand" style="font-size:1.25rem;font-weight:bold;line-height:60px;">SRM Hospital</div>
+    <!-- hamburger label -->
+    <label for="nav-toggle" style="display:none;cursor:pointer;margin-left:auto;padding:0 1rem;line-height:60px;font-size:1.5rem;" class="hamburger">
+      ☰
+    </label>
+    <div class="nav-links" style="display:flex;gap:1rem;margin-left:auto;">
+      <a href="{% url 'homepage' %}" style="color:#fff;text-decoration:none;padding:0.5rem;">Home</a>
+      <a href="{% url 'login1' %}" style="color:#fff;text-decoration:none;padding:0.5rem;">Login</a>
+      <a href="{% url 'doctorsignup' %}" style="color:#fff;text-decoration:none;padding:0.5rem;">Doctor Registration</a>
+      <a href="{% url 'patientsignup' %}" style="color:#fff;text-decoration:none;padding:0.5rem;">Patient Registration</a>
+    </div>
+  </nav>
+
+  {% block content %}{% endblock %}
+
+  <footer style="background:#9cadbe;color:#333;text-align:center;padding:1rem;margin-top:auto;">
+    <p>&copy; 2025 SRM Hospital. All rights reserved.</p>
+  </footer>
+
+  <style>
+    /* Mobile-first hides nav-links and shows hamburger on small screens */
+    @media (max-width:768px) {
+      .hamburger { display: block !important; }
+      .nav-links {
+        flex-direction: column;
+        background: #6890bc;
+        position: absolute;
+        top:60px;
+        left:0;
+        width:100%;
+        max-height:0;
+        overflow:hidden;
+        transition:max-height .3s ease-in-out;
+      }
+      /* When checked, expand nav */
+      #nav-toggle:checked ~ .nav-links {
+        max-height: calc(100vh - 60px);
+      }
+    }
+  </style>
+
+</body>
+</html>

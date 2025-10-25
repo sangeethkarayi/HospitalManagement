@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SM Hospital Dashboard</title>
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+  ></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .top-nav {
+      background: #5663de;
+      color: white;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    .brand {
+      font-style: italic;
+      font-size: 1.2em;
+      flex: 1;
+    }
+    /* Hide checkbox visually */
+    .menu-btn {
+      position: absolute;
+      top: -9999px;
+      left: -9999px;
+    }
+    .menu-icon {
+      display: none;
+      cursor: pointer;
+      width: 30px;
+      height: 25px;
+      flex-shrink: 0;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .menu-icon span {
+      display: block;
+      height: 3px;
+      background: white;
+      border-radius: 2px;
+    }
+    .sidebar {
+      display: flex;
+      flex-direction: row;
+    }
+    .sidebar a {
+      padding: 12px 20px;
+      color: white;
+      text-decoration: none;
+    }
+    .sidebar a:hover {
+      background: #aec2d0;
+    }
+
+    /* Layout */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .main {
+      flex: 1;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+    .footer {
+      background: #393e63;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+
+    /* MOBILE: ≤768px */
+    @media (max-width: 768px) {
+      .menu-icon {
+        display: flex;
+      }
+      .sidebar {
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #444;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-in-out;
+        z-index: 1000;
+      }
+      .menu-btn:checked + .menu-icon + .sidebar {
+        max-height: 300px; /* enough to show all links */
+      }
+      .sidebar a {
+        width: 100%;
+        box-sizing: border-box;
+        border-top: 1px solid #555;
+      }
+      .content {
+        margin-top: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav">
+    <div class="brand">SM Hospital</div>
+
+    <!-- Checkbox toggle -->
+    <input type="checkbox" id="menu-btn" class="menu-btn" />
+    <label for="menu-btn" class="menu-icon">
+      <span></span><span></span><span></span>
+    </label>
+
+    <nav class="sidebar">
+      <a href="">Dr. {{ user.first_name }}</a>
+      <a href="{% url 'doctor_dashboard' %}">Dashboard</a>
+      <a href="{% url 'doct_restpass' %}">Reset Password</a>
+      <a href="{% url 'doctor_viewappointment' %}">View Appointment
+        {% if not_marked_count is not None %}
+      <span class="badge badge-light ml-1">{{ not_marked_count }}</span>
+    {% endif %}
+      </a>
+      <a href="{% url 'login1' %}">Logout</a>
+    </nav>
+  </div>
+
+  <div class="content">
+    <main class="main">
+      {% block content %}
+      <h1>Welcome to SM Hospital</h1>
+      {% endblock %}
+    </main>
+  </div>
+
+  <footer class="footer">
+    &copy; 2025 SM Hospital. All rights reserved.
+  </footer>
+</body>
+</html>

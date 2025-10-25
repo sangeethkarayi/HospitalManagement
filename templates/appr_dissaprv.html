@@ -1,0 +1,76 @@
+{% extends 'adminpage.html' %}
+{% load static %}
+{% block content %}
+<h2 style="text-align:center; margin-bottom:20px;">Approve/Disapprove Doctors</h2>
+{% if messages %}
+  <div style="margin-bottom:15px;">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<div style="
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 0 10px;
+">
+  {% for doc in doctors %}
+  <div style="
+      flex: 1 1 calc(33.333% - 20px);
+      max-width: 300px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+  ">
+    {% if doc.img %}
+      <img src="{{ doc.img.url }}" alt="{{ doc.name }}"
+           style="width:100%; height:200px; object-fit:cover;">
+    {% else %}
+      <img src="{% static 'placeholder.png' %}" alt="No image"
+           style="width:100%; height:200px; object-fit:cover;">
+    {% endif %}
+    <div style="padding:12px; flex-grow:1;">
+      <h5 style="margin:0 0 8px;">{{ doc.user.first_name }} {{ doc.user.last_name }}</h5>
+      <p style="margin:0 0 6px; color:#555;">Username:<strong>{{ doc.user.username }}</strong></p>
+      <p style="margin:0 0 6px;">Age: {{ doc.age }}</p>
+      <p style="margin:0 0 6px;">Dept: {{ doc.department.department }}</p>
+      <p style="margin:0 0 6px;">Qualif.: {{ doc.qualification }}</p>
+      <p style="margin:0 0 6px;">Exp.: {{ doc.experience }} yrs</p>
+      <p style="margin:0 0 6px;">Email: {{ doc.user.email }}</p>
+      <p style="margin:0 0 6px;">Phone: {{ doc.mobile }}</p>
+      <p style="margin:0 0 6px;">License: {{ doc.license }}</p>
+      <p style="margin:0 0 6px;">Address: {{ doc.address }}</p>
+    </div>
+    <div style="padding:12px; display:flex; gap:8px; justify-content:center;">
+      {% if doc.user.status == 0 %}
+        <a href="{% url 'approve' doc.user.id %}" style="flex:1; text-decoration:none; text-align:center; padding:8px; background:#28a745; color:#fff; border-radius:4px; font-size:14px;">Approve</a>
+        <a href="{% url 'disapprove' doc.user.id %}" style="flex:1; text-decoration:none; text-align:center; padding:8px; background:#dc3545; color:#fff; border-radius:4px; font-size:14px;">Disapprove</a>
+      {% elif doc.user.status == 1 %}
+        <button disabled style="flex:1; padding:8px; background:#17a2b8; color:#fff; border:none; border-radius:4px; font-size:14px;">Approved</button>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+</div>
+
+<style>
+  @media (max-width: 768px) {
+    div[style*="flex: 1 1 calc(33.333%"] {
+      flex: 1 1 calc(50% - 20px) !important;
+    }
+  }
+  @media (max-width: 480px) {
+    div[style*="flex: 1 1 calc(33.333%"] {
+      flex: 1 1 100% !important;
+    }
+  }
+</style>
+{% endblock %}

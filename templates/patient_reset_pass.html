@@ -1,0 +1,98 @@
+{% extends 'patientpage.html' %}
+{% block content %}
+<style>
+  .reset-box {
+    max-width: 400px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  .reset-box h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .message-box {
+    border: 1px solid #f0ad4e;
+    background: #fcf8e3;
+    color: #8a6d3b;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+  }
+  .message-box p {
+    margin: 0;
+  }
+  .form-group {
+    margin-bottom: 1rem;
+  }
+  .form-group label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+  }
+  .form-group input {
+    width: 100%;
+    padding: .6rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+  .btn-block {
+    width: 100%;
+    padding: .75rem;
+    font-size: 1.1rem;
+  }
+  @media (max-width: 600px) {
+   .reset-box {
+    max-width: 400px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+    .btn-block {
+      font-size: 1rem;
+      padding: .6rem;
+    }
+  }
+</style>
+
+<div class="reset-box">
+  <h2>Reset Password</h2>
+
+  <form method="post" action="{% url 'patient_reset' %}">
+    {% csrf_token %}
+
+    {% if messages %}
+      <div class="message-box">
+        {% for message in messages %}
+          <p>{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="form-group">
+      <label for="current_password">Current Password:</label>
+      <input type="password" name="current_password" id="current_password" required>
+    </div>
+    <div class="form-group">
+      <label for="new_password">New Password:</label>
+      <input type="password" name="new_password" id="new_password" required>
+    </div>
+    <div class="form-group">
+      <label for="confirm_password">Confirm New Password:</label>
+      <input type="password" name="confirm_password" id="confirm_password" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block">Reset Password</button>
+  </form>
+</div>
+{% endblock %}

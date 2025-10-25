@@ -1,0 +1,67 @@
+{% extends 'adminpage.html' %}
+{% block content %}
+
+<style>
+  .table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.table-responsive .table {
+  max-width: none;
+}
+</style>
+<div class="container py-4">
+  <h1 class="text-center mb-4">Patient Details</h1>
+  <!-- Scroll wrapper for horizontal overflow -->
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead class="table-light">
+        <tr>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Address</th>
+          <th>Contact</th>
+          <th>Age</th>
+          <th>DOB</th>
+          <th>Gender</th>
+          <th>Adhar</th>
+          <th>Blood</th>
+          <th>Medical</th>
+          <th>Allergy</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in patients %}
+        <tr>
+          <td class="text-center">
+            {% if p.img %}
+              <img src="{{ p.img.url }}" alt="Image" class="img-thumbnail" style="width:50px; height:50px;">
+            {% else %}
+              -
+            {% endif %}
+          </td>
+          <td>{{ p.user.first_name }} {{ p.user.last_name }}</td>
+          <td>{{ p.user.username }}</td>
+          <td>{{ p.user.email }}</td>
+          <td>{{ p.address }}</td>
+          <td>{{ p.mobile }}</td>
+          <td>{{ p.age }}</td>
+          <td>{{ p.dob }}</td>
+          <td>{{ p.gender }}</td>
+          <td>{{ p.adhar }}</td>
+          <td>{{ p.bloodgroup }}</td>
+          <td>{{ p.medical }}</td>
+          <td>{{ p.allergy }}</td>
+          <td class="text-center">
+            <a href="{% url 'delete_patient' p.id %}" class="btn btn-sm btn-danger">Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

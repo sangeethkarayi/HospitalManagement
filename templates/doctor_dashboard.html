@@ -1,0 +1,83 @@
+{% extends 'doctorpage.html' %}
+{% block content %}
+<style>
+ /* Full-screen background container */
+.background-container {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* Full viewport height */
+  background: url('https://static.vecteezy.com/system/resources/previews/006/907/030/non_2x/doctor-with-stethoscope-in-hand-on-hospital-background-medical-and-medicine-concept-photo.jpg') center/cover no-repeat;
+  font-family: sans-serif;
+  background-attachment: fixed; /* Optional: Keeps background fixed during scroll */
+}
+
+/* Centered quote styling */
+.quote {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.5);
+  padding: 12px 16px;
+  color: #fff;
+  text-align: center;
+  max-width: 90%;
+  border-radius: 4px;
+  font-size: 1.2em;
+  line-height: 1.4;
+}
+
+/* Top-left buttons container */
+.buttons {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Button styling */
+.btn {
+  padding: 8px 14px;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+
+.btn-view {
+  background: rgba(46, 81, 119, 0.9);
+}
+
+.btn-edit {
+  background: rgba(40, 167, 69, 0.9);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .quote {
+    font-size: 1em;
+    padding: 8px;
+  }
+
+  .buttons a {
+    padding: 6px 12px;
+    font-size: 0.85em;
+  }
+}
+
+</style>
+  <div class="background-container">
+    <!-- Centered quote -->
+    <div class="quote">
+      <p style="font-style:oblique;">“The good physician treats the disease;<br>the great physician treats the patient who has the disease.”</p>
+    </div>
+
+    <!-- Top-left buttons -->
+    <div class="buttons">
+      <a href="{% url 'doctor_viewprofile' %}" class="btn btn-view">View Profile</a>
+      <a href="{% url 'doctor_edit_profile' %}" class="btn btn-edit">Edit Profile</a>
+    </div>
+  </div>
+{% endblock %}

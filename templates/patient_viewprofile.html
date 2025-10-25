@@ -1,0 +1,104 @@
+{% extends 'patientpage.html' %}
+{% block content %}
+  <style>
+    /* Full-page background */
+    html, body {
+  height: 100%;
+  margin: 0;
+}
+    body {
+      background: url('https://png.pngtree.com/background/20220728/original/pngtree-grid-background-in-cream-with-aesthetic-green-and-pink-love-element-picture-image_1849004.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+      margin: 0;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Profile box styling */
+    .profile-wrapper {
+      max-width: 400px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .profile-wrapper img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+
+    .profile-wrapper h2 {
+      margin: 15px 0 5px;
+      font-size: 1.5rem;
+    }
+
+    .profile-wrapper p {
+      margin: 5px 0;
+      font-size: 1rem;
+    }
+
+    .profile-wrapper a {
+      display: inline-block;
+      margin: 10px 0;
+      padding: 10px 20px;
+      background: #6c757d;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 600px) {
+      .profile-wrapper {
+        margin: 20px;
+        padding: 15px;
+      }
+
+      .profile-wrapper img {
+        width: 120px;
+        height: 120px;
+      }
+
+      .profile-wrapper h2 {
+        font-size: 1.25rem;
+      }
+
+      .profile-wrapper p {
+        font-size: 0.95rem;
+      }
+
+      .profile-wrapper a {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+
+  <div class="profile-wrapper">
+    {% if patient.img %}
+      <img src="{{ patient.img.url }}" alt="Profile">
+    {% else %}
+      <div style="width:150px;height:150px;border-radius:50%;background:#ddd;margin:0 auto;"></div>
+    {% endif %}
+    <h2>{{ patient.user.get_full_name }}</h2>
+    <p><strong>Username:</strong> {{ patient.user.username }}</p>
+    <p><strong>Email:</strong> {{ patient.user.email }}</p>
+    <p><strong>Mobile:</strong> {{ patient.mobile }}</p>
+    <p><strong>Address:</strong> {{ patient.address }}</p>
+    <p><strong>Adhar No:</strong> {{ patient.adhar }}</p>
+    <p><strong>Blood Group:</strong> {{ patient.bloodgroup }}</p>
+    <p><strong>Gender:</strong> {{ patient.gender }}</p>
+    <p><strong>Age:</strong> {{ patient.age }}</p>
+    <p><strong>Date of Birth:</strong> {{ patient.dob }}</p>
+    <p><strong>Medical History?:</strong> {{ patient.medical }}</p>
+    <p><strong>Allergic issues:</strong> {{ patient.allergy }}</p>
+
+    <a href="{% url 'patient_dashboard' %}">Go Back</a>
+  </div>
+{% endblock %}

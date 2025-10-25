@@ -1,0 +1,27 @@
+# Core Django dependencies
+Django>=4.2,<5.0
+
+# Database connectors (choose one based on your setup)
+mysqlclient>=2.2.7        # For MySQL (requires MySQL dev libs)
+# PyMySQL>=1.1.1           # Uncomment this if using PyMySQL instead of mysqlclient
+
+# Image handling for ImageField
+Pillow>=10.0.0
+
+# Environment variables (optional, but good practice)
+python-dotenv>=1.0.1
+
+# For production deployment (optional)
+gunicorn>=21.2.0
+
+# If you use forms or crispy forms in templates
+django-crispy-forms>=2.1
+
+# Optional: if you use Bootstrap with crispy forms
+crispy-bootstrap5>=0.7
+
+# If your project uses REST APIs
+# djangorestframework>=3.15.2
+
+# If you use CORS in your project (for APIs or React frontend)
+# django-cors-headers>=4.3.1

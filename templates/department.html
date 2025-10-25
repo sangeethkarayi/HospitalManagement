@@ -1,0 +1,105 @@
+{% extends 'adminpage.html' %}
+
+{% block content %}
+<div class="container" style="
+  max-width: 90%;
+  margin: 20px auto;
+  padding: 20px;
+  font-family: sans-serif;
+  background-image: url('/static/images/background.jpg');
+  background-size: cover;
+  background-position: center;
+  box-sizing: border-box;
+">
+  <div style="margin-bottom: 20px; text-align: center;">
+    <a href="{% url 'adddept' %}" 
+       style="
+         padding: 10px 20px;
+         background-color: #2e5177;
+         color: white;
+         text-decoration: none;
+         border-radius: 4px;
+         display: inline-block;
+         width: 100%;
+         max-width: 200px;
+         box-sizing: border-box;
+       ">
+      Add Department
+    </a>
+  </div>
+
+  {% if messages %}
+  <div style="
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #e7f3fe;
+    border: 1px solid #bee5eb;
+    border-radius: 4px;
+    box-sizing: border-box;
+  ">
+    {% for message in messages %}
+    <p style="margin: 0;">{{ message }}</p>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <h2 style="text-align: center; margin-bottom: 15px; font-size: 1.5rem;">Department List</h2>
+
+  <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; min-width: 300px;">
+      <thead>
+        <tr>
+          <th style="text-align: left; padding: 8px 12px; border: 1px solid #ddd; font-weight: 600; font-size: 1rem;">Name</th>
+          <th style="text-align: left; padding: 8px 12px; border: 1px solid #ddd; font-weight: 600; font-size: 1rem;">Description</th>
+          <th style="text-align: left; padding: 8px 12px; border: 1px solid #ddd; font-weight: 600; font-size: 1rem; white-space: nowrap;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in dept %}
+        <tr style="border-bottom: 1px solid #ddd;">
+          <td style="padding: 8px 12px; vertical-align: top; border: 1px solid #ddd;">{{ d.department }}</td>
+          <td style="padding: 8px 12px; vertical-align: top; border: 1px solid #ddd;">{{ d.desc }}</td>
+          <td style="padding: 8px 12px; vertical-align: top; border: 1px solid #ddd; white-space: nowrap;">
+            <a href="{% url 'editdept' d.id %}" 
+               style="padding: 6px 12px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 4px; margin-right: 5px;">
+              Edit
+            </a>
+            <a href="{% url 'delete_dept' d.id %}" 
+               style="padding: 6px 12px; background-color: #f44336; color: white; text-decoration: none; border-radius: 4px;">
+              Delete
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3" style="padding: 8px; text-align: center; font-style: italic; color: #666;">No department available.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  @media (max-width: 600px) {
+    .container {
+      padding: 15px 10px !important;
+    }
+    h2 {
+      font-size: 1.25rem !important;
+    }
+    table {
+      min-width: 100% !important;
+    }
+    th, td {
+      padding: 8px 6px !important;
+      font-size: 0.9rem !important;
+    }
+    a {
+      display: inline-block !important;
+      margin-bottom: 6px !important;
+      width: auto !important;
+    }
+  }
+</style>
+{% endblock %}

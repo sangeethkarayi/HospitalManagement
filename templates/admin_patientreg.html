@@ -1,0 +1,175 @@
+{% extends 'adminpage.html' %}
+{% block content %}
+<div style="
+    background-image: url('https://wallpaperaccess.com/full/12643580.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    padding: 40px 10px;
+">
+  <div style="
+      max-width: 700px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      border-radius: 8px;
+  ">
+    <h3 style="text-align: center; margin-bottom: 20px;">Patient Registration</h3>
+
+    {% if messages %}
+    <div class="messages" style="margin-bottom: 15px;">
+      {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" action="{% url 'admin_add_patient' %}" id="simpleForm" style="
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    ">
+      {% csrf_token %}
+      <!-- Name fields -->
+      <div style="flex: 1 1 45%; min-width: 200px;">
+        <label for="fname">First Name</label>
+        <input type="text" id="fname" name="fname" required style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+      </div>
+      <div style="flex: 1 1 45%; min-width: 200px;">
+        <label for="lname">Last Name</label>
+        <input type="text" id="lname" name="lname" required style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+      </div>
+
+      <!-- Username & Age -->
+      <div style="flex: 1 1 45%; min-width: 200px; position: relative;">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+        <small id="usernameError" class="text-danger" style="position:absolute; bottom:-18px; left:0;"></small>
+      </div>
+      <div style="flex: 1 1 45%; min-width: 200px;">
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" required style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+      </div>
+
+      <!-- DOB & Gender -->
+      <div style="flex: 1 1 45%; min-width: 200px;">
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" name="dob" required style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+      </div>
+      <div style="flex: 1 1 45%; min-width: 200px;">
+        <label for="gender">Gender</label>
+        <select name="gender" required style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+          <option value="" disabled selected>Select</option>
+          <option value="M">Male</option><option value="F">Female</option><option value="O">Other</option>
+        </select>
+      </div>
+
+      <!-- Mobile & Email -->
+      <div style="flex: 1 1 45%; min-width: 200px; position: relative;">
+        <label for="mobile">Phone Number</label>
+        <input type="text" id="mobile" name="mobile" required maxlength="10" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+        <small id="mobileError" class="text-danger" style="position:absolute; bottom:-18px; left:0;"></small>
+      </div>
+      <div style="flex: 1 1 45%; min-width: 200px; position: relative;">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+        <small id="emailError" class="text-danger" style="position:absolute; bottom:-18px; left:0;"></small>
+      </div>
+
+      <!-- Address & Aadhaar -->
+      <div style="flex: 1 1 100%;">
+        <label for="address">Address</label>
+        <textarea name="address" rows="2" required style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px; box-sizing:border-box;"></textarea>
+      </div>
+      <div style="flex: 1 1 100%;">
+        <label for="adhar">Aadhaar No</label>
+        <textarea name="adhar" rows="2" required style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px; box-sizing:border-box;"></textarea>
+      </div>
+
+      <!-- Blood Group -->
+      <div style="flex: 1 1 45%; min-width: 200px;">
+        <label for="bloodgroup">Blood Group</label>
+        <select name="bloodgroup" required style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+          <option value="" disabled selected>Select Blood Group</option>
+          <option value="A+">A+</option><option value="A-">A-</option>
+          <option value="B+">B+</option><option value="B-">B-</option>
+          <option value="AB+">AB+</option><option value="AB-">AB-</option>
+          <option value="O+">O+</option><option value="O-">O-</option>
+        </select>
+      </div>
+
+      <!-- Medical History & Allergy -->
+      <div style="flex: 1 1 45%; min-width: 200px;">
+        <label for="medical">Any Past Medical History?</label>
+        <input type="text" name="medical" required style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+      </div>
+      <div style="flex: 1 1 45%; min-width: 200px;">
+        <label for="allergy">Any Allergy issues?</label>
+        <input type="text" name="allergy" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+      </div>
+
+      <!-- Photo Upload & Submit -->
+      <div style="flex: 1 1 100%;">
+        <label for="file">Upload Photo</label>
+        <input type="file" id="file" name="file" accept="image/*" required style="width:100%; padding:5px; border:1px solid #ccc; border-radius:4px;">
+      </div>
+
+      <input type="hidden" name="text" value="3">
+
+      <div style="flex: 1 1 100%; text-align:center; margin-top:10px; ">
+        <button type="submit" class="btn btn-primary" style="padding:12px 30px; font-size:16px;width: 100%;">
+          Register
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+    <script>
+        username=document.getElementById('username');
+        email=document.getElementById('email');
+        mobileInput=document.getElementById('mobile');
+
+        mobileInput.addEventListener("input",validateMobileNumber);
+        email.addEventListener("input",validateEmail);
+        username.addEventListener("input",validateUsername);
+
+        function validateMobileNumber(){
+            mobilePattern=/^[6-9]\d{9}$/;
+
+            if(!mobilePattern.test(mobileInput.value)){
+                mobileError.textContent="Mobile number must be 10 digits and start with 6-9";
+            }
+            else{
+                mobileError.textContent="";
+            }
+        }
+        
+         function validateUsername(){
+            usernameError=document.getElementById('usernameError');
+            if(username.value.length < 3){
+                usernameError.textContent="User name must be atleast 3 characters";
+            }
+            else{
+                usernameError.textContent="";
+            }
+        }
+
+        function validateEmail(){
+            emailError=document.getElementById('emailError');
+            emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if(!emailPattern.test(email.value)){
+                emailError.textContent="Please enter a valid email address";
+            }
+            else{
+                emailError.textContent="";
+            }
+        }
+        document.getElementById("simpleForm").addEventListener("submit",function (event) {
+            if(username.value.length < 3 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value) || mobileInput.value.length !==10 || !/^[6-9]\d{9}$/.test(mobileInput.value)){
+                event.preventDefault();   //stop from submission
+                alert("Please fix the errors before submitting the form");
+            } 
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'adminpage.html' %}
+{% block content %}
+
+<style>
+ </style>
+
+<div >
+  <h1 style="text-align:center; margin-bottom:16px;">Doctor Details</h1>
+  
+  <div class="table-container">
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr >
+          <th >Image</th>
+          <th >Full Name</th>
+          <th >Username</th>
+           <th >Department</th>
+          <th >Email</th>
+          <th >Address</th>
+          <th >Contact</th>
+          <th >Age</th>
+          <th >DOB</th>
+          <th >Gender</th>
+          <th >Qualification</th>
+          <th >Experience</th>
+          <th >Medical License No</th>
+          <th >Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for doctor in doctors %}
+        <tr >
+           <td >
+            {% if doctor.img %}
+              <img src="{{ doctor.img.url }}" alt="User Image" style="width:60px; height:60px; object-fit:cover; border-radius:4px;">
+            {% else %}
+              <span>No Image</span>
+            {% endif %}
+          </td>
+          <td >{{ doctor.user.first_name }} {{ doctor.user.last_name }}</td>
+          <td >{{ doctor.user.username }}</td>
+          <td >{{ doctor.department.department }}</td>
+          <td >{{ doctor.user.email }}</td>
+          <td >{{ doctor.address }}</td>
+          <td >{{ doctor.mobile }}</td>
+          <td >{{ doctor.age }}</td>
+          <td >{{ doctor.dob }}</td>
+          <td >{{ doctor.gender }}</td>
+          <td >{{ doctor.qualification }}</td>
+          <td >{{ doctor.experience }}</td>
+          <td >{{ doctor.license }}</td>
+          
+          <td >
+            <a class="btn btn-danger" href="{% url 'delete_doctor' doctor.id%}"
+               >
+              Delete
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+{% endblock %}

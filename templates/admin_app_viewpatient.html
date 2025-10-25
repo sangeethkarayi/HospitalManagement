@@ -1,0 +1,66 @@
+{% extends 'adminpage.html' %}
+
+{% block content %}
+  <div class="container">
+    <h3>Patient Registration Details</h3>
+    <table class="table table-bordered">
+        <tr>
+        <th>Profile Photo</th>
+        <td><img src="{{ patient.img.url }}" alt="Profile Photo" width="100"></td>
+      </tr>
+      <tr>
+        <th>First Name</th>
+        <td>{{ patient.user.first_name }}</td>
+      </tr>
+      <tr>
+        <th>Last Name</th>
+        <td>{{ patient.user.last_name }}</td>
+      </tr>
+      <tr>
+        <th>Username</th>
+        <td>{{ patient.user.username }}</td>
+      </tr>
+      <tr>
+        <th>Age</th>
+        <td>{{ patient.age }}</td>
+      </tr>
+      <tr>
+        <th>Date of Birth</th>
+        <td>{{ patient.dob }}</td>
+      </tr>
+      <tr>
+        <th>Gender</th>
+        <td>{{ patient.gender }}</td>
+      </tr>
+      <tr>
+        <th>Mobile Number</th>
+        <td>{{ patient.mobile }}</td>
+      </tr>
+      <tr>
+        <th>Email Address</th>
+        <td>{{ patient.user.email }}</td>
+      </tr>
+      <tr>
+        <th>Address</th>
+        <td>{{ patient.address }}</td>
+      </tr>
+      <tr>
+        <th>Aadhaar Number</th>
+        <td>{{ patient.adhar }}</td>
+      </tr>
+      <tr>
+        <th>Blood Group</th>
+        <td>{{ patient.bloodgroup }}</td>
+      </tr>
+      <tr>
+        <th>Medical History</th>
+        <td>{{ patient.medical }}</td>
+      </tr>
+      <tr>
+        <th>Allergy Issues</th>
+        <td>{{ patient.allergy }}</td>
+      </tr>
+      <a class="btn btn-success" href="{% url 'admin_appointment_list'%}"><--Back</a>
+    </table>
+  </div>
+{% endblock %}
